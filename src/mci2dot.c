@@ -74,9 +74,9 @@ int read_mci_file (char *mcifile, char *evev_cofile, int m_repeat, char* evname,
   co2pl = malloc((numco+1) * sizeof(int));
   tokens = malloc((numco+1) * sizeof(int));
   cut0 = calloc(numco+1, sizeof(int));
-  queries_co = malloc((numco+1) * sizeof(int));
-  queries_ev = malloc((numev+1) * sizeof(int));
-  queries_coset = malloc((numco+1) * sizeof(int));
+  queries_co = calloc(numco+1, sizeof(int));
+  queries_ev = calloc(numev+1, sizeof(int));
+  queries_coset = calloc(numco+1, sizeof(int));
   ev2tr = malloc((numev+1) * sizeof(int));
   cutoffs = calloc(numev+1, sizeof(int));
   harmfuls = calloc(numev+1, sizeof(int));
@@ -328,7 +328,7 @@ int read_mci_file (char *mcifile, char *evev_cofile, int m_repeat, char* evname,
             i,color8,queries_co[i] ? color2 : cut0[i] ? color0 : color1,plname[co2pl[i]],tokens[i],i);
       else if (!cutout)
         printf("  c%d [color=\"%s\" fillcolor=\"%s\" label= <%s<FONT COLOR=\"red\"><SUP>%d</SUP></FONT>&nbsp;(c%d)> shape=circle style=filled];\n",
-          i,color8,queries_co[i] || cut[i] ? color2 : cut0[i] ? color0 : color1,plname[co2pl[i]],tokens[i],i);
+          i,color8,queries_co[i] || cut[co2pl[i]] ? color2 : cut0[i] ? color0 : color1,plname[co2pl[i]],tokens[i],i);
     for (i = 1; i <= numev; i++)
       if (cutout && queries_ev[i])
       {
