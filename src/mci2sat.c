@@ -507,13 +507,52 @@ int mci2sat (const char * infile, const char *outfile)
     reachable();
   }
 
-
+  
   free(blob);
-
+  
   // insert correct number of variables and clauses
-  fseek(fout,6,SEEK_SET);
-  P("%d %d",vars,clauses);
+  int max_literal = 0;
+  char *line = NULL;
+  size_t line_size = 0;
+
+  fflush(fout);
+  FILE *sat_in = fopen(outfile, "r");
+  if (!sat_in) error("cannot reopen '%s'", outfile);
+
+  if (getline(&line, &line_size, sat_in) < 0)
+    error("cannot read DIMACS header from '%s'", outfile);
+
+  while (getline(&line, &line_size, sat_in) >= 0)
+  {
+    if (line[0] == 'c') continue;
+
+    char *cursor = line;
+    while (*cursor)
+    {
+      char *end;
+      long literal = strtol(cursor, &end, 10);
+      if (end == cursor)
+      {
+        cursor++;
+        continue;
+      }
+
+      long variable = literal < 0 ? -literal : literal;
+      if (variable > max_literal) max_literal = (int)variable;
+      cursor = end;
+    }
+  }
+
+  free(line);
+  fclose(sat_in);
+
+  fseek(fout, 6, SEEK_SET);
+  P("%d %d", max_literal, clauses);
   fclose(fout);
+
+  /* fseek(fout,6,SEEK_SET);
+  P("%d %d",vars,clauses);
+  fclose(fout); */
   return 1;
 }
 
