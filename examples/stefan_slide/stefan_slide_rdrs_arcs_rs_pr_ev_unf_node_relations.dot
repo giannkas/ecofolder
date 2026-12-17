@@ -1,0 +1,28 @@
+digraph test {
+  e2 -> e3;
+  e2 -> e4;
+  e2 -> e5;
+  e3 -> e6 [style="dotted", dir="none"];
+  e5 -> e7 [style="dotted", dir="none"];
+  e3 -> e8 [style="dotted", dir="none"];
+  e4 -> e8 [style="dotted", dir="none"];
+  e0 -> e1;
+  e0 -> e2;
+
+//conflicts
+  e1 -> e2 [arrowhead=none color=gray60 style=dashed constraint=false];
+
+  { rank=same; e4; e5; e3; }
+  e4 -> e5 [arrowhead=none color=gray60 style=dashed, weight=100];
+  e5 -> e3 [style=invis, weight=100];
+
+  e1 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="a (e1)" shape=box style=filled];
+  e2 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="c (e2)" shape=box style=filled];
+  e3 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="b (e3)" shape=box style=filled];
+  e4 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="d (e4)" shape=box style=filled];
+  e5 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="f (e5)" shape=box style=filled];
+  e6 [style=invis, width=0.3, fixedsize=true];
+  e7 [style=invis, width=0.3, fixedsize=true];
+  e8 [style=invis, width=0.3, fixedsize=true];
+  e0 [fillcolor="white" label="⊥" shape=box style=filled];
+}

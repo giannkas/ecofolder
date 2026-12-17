@@ -89,11 +89,11 @@ char* rs_complement(char* in_file){
 
       /* Check for those places that have at least one reset arc and make its respective
         complement in buffer_pl which will be pasted into the output file */
-      while(fgets(d_read, MAX_RESET_PLACES, r_pointer) != NULL && isdigit(d_read[0])){        
-        token = strtok(d_read, ">");        
-        num_tmp = strtol(token, &token2, 10);        
+      while(fgets(d_read, MAX_RESET_PLACES, r_pointer) != NULL && isdigit(d_read[0])){
+        token = strtok(d_read, ">");
+        num_tmp = strtol(token, &token2, 10);
         if(complement_place[num_tmp] == 0){
-          if (!strcmp(ltokstr(place_names[num_tmp], 1, '\"'),"M1\n"))
+          if (!strcmp(ltokstr(place_names[num_tmp], 1, '\"'),"M1"))
             sprintf(buf_arcs, "\"%s%s\"\n,", "¬", 
               ftokstr(place_names[num_tmp], 1, '\"'));
           else

@@ -1,0 +1,27 @@
+digraph test {
+  e2 -> e3;
+  e2 -> e4;
+  e2 -> e5;
+  e3 -> e6;
+  e5 -> e7;
+  e6 -> e7;
+  e3 -> e8;
+  e4 -> e8;
+  e0 -> e1;
+  e0 -> e2;
+
+//conflicts
+  e1 -> e2 [arrowhead=none color=gray60 style=dashed constraint=false];
+  e4 -> e5 [arrowhead=none color=gray60 style=dashed constraint=false];
+  e6 -> e8 [arrowhead=none color=gray60 style=dashed constraint=false];
+
+  e1 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="a (e1)" shape=box style=filled];
+  e2 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="c (e2)" shape=box style=filled];
+  e3 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="b (e3)" shape=box style=filled];
+  e4 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="d (e4)" shape=box style=filled];
+  e5 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="f (e5)" shape=box style=filled];
+  e6 [color="#409f40" fillcolor="#cce6cc:#cce6cc" label="a (e6)" shape=box style=filled];
+  e7 [color="black" fillcolor="cornflowerblue:cornflowerblue" label="e (e7)" shape=box style=filled];
+  e8 [color="black" fillcolor="cornflowerblue:cornflowerblue" label="c (e8)" shape=box style=filled];
+  e0 [fillcolor="white" label="⊥" shape=box style=filled];
+}
